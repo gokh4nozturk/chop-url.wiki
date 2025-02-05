@@ -12,8 +12,8 @@ Initial setup of the Chop URL project using a serverless architecture with Cloud
 - [x] Configure Cloudflare Workers backend
 - [x] Set up Next.js frontend
 - [ ] Implement remaining authentication features
-- [ ] Configure monitoring and logging
-- [ ] Complete CI/CD pipeline
+- [x] Configure monitoring and logging
+- [x] Complete CI/CD pipeline
 
 ## Tasks
 
@@ -44,8 +44,8 @@ Initial setup of the Chop URL project using a serverless architecture with Cloud
 - [ ] Add 2FA support
 
 ### 5. CI/CD Pipeline (To Do)
-- [ ] Set up GitHub Actions
-- [ ] Configure automated testing
+- [x] Set up GitHub Actions
+- [x] Configure automated testing
 - [ ] Set up Cloudflare Workers deployment
 - [ ] Configure Vercel deployment
 - [ ] Set up NPM package publishing
