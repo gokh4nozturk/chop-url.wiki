@@ -3,26 +3,26 @@
 ## System Architecture
 
 ### Overview
-Chop URL is built using a modern microservices architecture, designed for scalability and maintainability.
+Chop URL is built using a modern serverless architecture, leveraging Cloudflare Workers for edge computing and Vercel for frontend deployment.
 
 ```mermaid
 graph TD
-    A[Client Applications] --> B[API Gateway]
+    A[Client Applications] --> B[Cloudflare Workers]
     B --> C[Auth Service]
     B --> D[URL Service]
     B --> E[Analytics Service]
-    D --> F[(URL Database)]
-    C --> G[(User Database)]
-    E --> H[(Analytics Database)]
-    D --> I[Redis Cache]
+    D --> F[(D1 Database)]
+    C --> F
+    E --> F
+    D --> G[KV Cache]
 ```
 
 ### Core Services
-1. **API Gateway**
-   - Next.js App Router
-   - Rate limiting
+1. **Edge Runtime (Cloudflare Workers)**
    - Request routing
+   - Rate limiting
    - Authentication middleware
+   - Edge caching
 
 2. **Auth Service**
    - JWT authentication
@@ -49,24 +49,24 @@ graph TD
 - **UI Library:** React 19
 - **Styling:** Tailwind CSS
 - **State Management:** React Query
-- **Authentication:** NextAuth.js
+- **Authentication:** JWT
 
 ### Backend
-- **Runtime:** Node.js 20+
+- **Runtime:** Cloudflare Workers
 - **Language:** TypeScript 5+
-- **API:** tRPC
-- **Authentication:** JWT, OAuth2
+- **Framework:** Hono
+- **Authentication:** JWT
 
 ### Databases
-- **Primary DB:** PostgreSQL 15+
-- **Cache:** Redis 7+
-- **Analytics:** ClickHouse
+- **Primary DB:** Cloudflare D1
+- **Cache:** Cloudflare KV
+- **Analytics:** Cloudflare Analytics
 
 ### Infrastructure
-- **Hosting:** Vercel
+- **Edge Network:** Cloudflare
+- **Frontend Hosting:** Vercel
 - **CI/CD:** GitHub Actions
-- **Monitoring:** Grafana
-- **Logging:** Winston
+- **Monitoring:** Cloudflare Dashboard
 
 ## Development Setup
 
@@ -75,9 +75,7 @@ graph TD
 # Required software versions
 Node.js >= 20.0.0
 pnpm >= 8.0.0
-PostgreSQL >= 15.0
-Redis >= 7.0
-Docker >= 24.0
+Wrangler CLI >= 3.0.0
 ```
 
 ### Local Development
@@ -98,27 +96,26 @@ Docker >= 24.0
    cp .env.example .env
    
    # Configure environment variables
-   DATABASE_URL=postgresql://...
-   REDIS_URL=redis://...
+   CLOUDFLARE_ACCOUNT_ID=...
+   D1_DATABASE_ID=...
    ```
 
 4. **Start Development Services**
    ```bash
-   # Start databases
-   docker-compose up -d
+   # Start backend
+   pnpm dev:backend
 
-   # Start development server
-   pnpm dev
+   # Start frontend
+   pnpm dev:frontend
    ```
 
 ### Project Structure
 ```
 chop-url/
 ├── packages/
-│   ├── backend/           # Backend services
-│   ├── chop-url-fe/      # Frontend application
-│   └── chop-url-lib/     # Shared libraries
-├── docker/               # Docker configurations
+│   ├── backend/           # Cloudflare Workers
+│   ├── chop-url-fe/      # Next.js frontend
+│   └── chop-url-lib/     # Shared library
 ├── docs/                 # Documentation
 └── scripts/             # Utility scripts
 ```
@@ -126,7 +123,7 @@ chop-url/
 ## API Documentation
 
 ### Base URL
-- Development: `http://localhost:3000/api`
+- Development: `http://localhost:8787`
 - Production: `https://api.chop-url.com`
 
 ### Authentication
@@ -146,11 +143,10 @@ X-API-Key: <api_key>
 ## Deployment
 
 ### Production Requirements
-- Node.js runtime
-- PostgreSQL database
-- Redis instance
-- SSL certificate
-- Domain configuration
+- Cloudflare Workers account
+- Cloudflare D1 database
+- Cloudflare KV namespace
+- Vercel account
 
 ### Deployment Process
 1. **Build Application**
@@ -158,14 +154,14 @@ X-API-Key: <api_key>
    pnpm build
    ```
 
-2. **Database Migration**
+2. **Deploy Backend**
    ```bash
-   pnpm db:migrate
+   pnpm deploy:backend
    ```
 
-3. **Deploy to Vercel**
+3. **Deploy Frontend**
    ```bash
-   vercel --prod
+   pnpm deploy:frontend
    ```
 
 ## Security Considerations
@@ -191,16 +187,16 @@ X-API-Key: <api_key>
 ## Performance Optimization
 
 ### Caching Strategy
-- Redis for URL redirects
-- CDN for static assets
-- API response caching
-- Database query caching
+- Cloudflare KV for URL redirects
+- Cloudflare Cache for static assets
+- Edge caching
+- D1 query optimization
 
 ### Database Optimization
-- Indexing strategy
+- D1 indexing strategy
 - Query optimization
 - Connection pooling
-- Sharding preparation
+- Edge data access
 
 ## Testing
 
@@ -238,7 +234,7 @@ pnpm test:e2e
 5. Merge after approval
 
 ## Resources
+- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
 - [Next.js Documentation](https://nextjs.org/docs)
-- [tRPC Documentation](https://trpc.io)
-- [Vercel Documentation](https://vercel.com/docs)
-- [PostgreSQL Documentation](https://www.postgresql.org/docs/) 
+- [Hono Documentation](https://hono.dev)
+- [Vercel Documentation](https://vercel.com/docs) 
