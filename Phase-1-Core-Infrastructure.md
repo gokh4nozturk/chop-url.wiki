@@ -44,13 +44,13 @@ Phase 1 focuses on building the core infrastructure and fundamental features of 
 
 ### 3. User Authentication
 #### Core Auth System
-- [ ] Set up user database
-- [ ] Implement JWT authentication
-- [ ] Create login/register flows
+- [x] Set up user database
+- [x] Implement JWT authentication
+- [x] Create login/register flows
 - [ ] Add password recovery system
 
 #### Security
-- [ ] Implement password hashing
+- [x] Implement password hashing
 - [ ] Set up email verification
 - [ ] Configure session management
 - [ ] Add 2FA support
