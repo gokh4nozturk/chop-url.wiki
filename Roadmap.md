@@ -21,14 +21,14 @@ gantt
 
 ## Phase Overview
 
-### [Phase 1: Core Infrastructure](./Phase-1-Core-Infrastructure) 🟡 (90% Complete)
+### [Phase 1: Core Infrastructure](./Phase-1-Core-Infrastructure) 🟡 (92% Complete)
 **Timeline:** Feb 2024 - Mar 2024
 - ✅ Foundation of microservices architecture
 - ✅ Core URL shortening functionality
 - ✅ User authentication system with social login and 2FA
 - ✅ Database schema and infrastructure
 - ✅ CI/CD pipeline implementation
-- ⚪️ Monitoring and logging setup
+- 🟡 Monitoring and logging setup
 
 ### Phase 2: Basic Features ⚪️
 **Timeline:** Apr 2024 - May 2024
@@ -62,7 +62,7 @@ gantt
 - [x] Set up database and schema
 - [x] Create basic components
 - [x] Complete CI/CD pipeline
-- [ ] Set up monitoring
+- [-] Set up monitoring
 
 ### Q2 2024
 - [ ] Public launch with basic features
