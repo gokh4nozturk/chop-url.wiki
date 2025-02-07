@@ -48,7 +48,7 @@ graph TD
 - **Framework:** Next.js 14+
 - **UI Library:** React 19
 - **Styling:** Tailwind CSS
-- **State Management:** React Query
+- **State Management:** Zustand
 - **Authentication:** JWT
 
 ### Backend
