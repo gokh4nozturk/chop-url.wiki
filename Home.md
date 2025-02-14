@@ -23,7 +23,12 @@ Chop URL is a modern, enterprise-grade link management platform that provides po
    - ✅ Link Management
    - ⚪️ Email System
    - ✅ Basic API Endpoints
-3. [Phase 3: Advanced Features](./Phase-3-Advanced-Features)
+3. [Phase 3: Advanced Features](./Phase-3-Advanced-Features) - 75% Complete
+   - ✅ Custom Domain Support
+   - ⚪️ Team Collaboration
+   - ✅ Advanced Analytics
+   - ✅ Enhanced Link Features
+   - ✅ Integration Platform
 4. [Phase 4: Enterprise Features](./Phase-4-Enterprise-Features)
 
 ## Project Status
@@ -32,7 +37,7 @@ Chop URL is a modern, enterprise-grade link management platform that provides po
 |-------|--------|----------|-----------|
 | Phase 1: Core Infrastructure | 🟡 In Progress | Feb 2024 - Mar 2024 | 90% |
 | Phase 2: Basic Features | 🟡 In Progress | Apr 2024 - May 2024 | 75% |
-| Phase 3: Advanced Features | ⚪️ Not Started | Jun 2024 - Jul 2024 | 0% |
+| Phase 3: Advanced Features | 🟡 In Progress | Jun 2024 - Jul 2024 | 75% |
 | Phase 4: Enterprise Features | ⚪️ Not Started | Aug 2024 - Oct 2024 | 0% |
 
 ## Getting Started
